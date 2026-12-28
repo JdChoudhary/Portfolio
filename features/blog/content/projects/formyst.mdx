@@ -1,0 +1,206 @@
+---
+title: Formyst
+description: A full-stack form builder SaaS with multi-step and conversational forms, conditional logic, and team workspaces.
+new: true
+pinned: true
+createdAt: 2026-01-15
+updatedAt: 2026-12-01
+period:
+  start: "01.2026"
+skills:
+  - Next.js 16
+  - React 19
+  - TypeScript
+  - tRPC
+  - Express
+  - PostgreSQL
+  - Drizzle ORM
+  - Better Auth
+  - Tailwind CSS
+link: https://formyst.jdchoudhary.com/
+---
+
+## A form is more than a few inputs
+
+Imagine you're running a design systems workshop. Registration opens on Monday. By Wednesday, you realize you need to know which attendees are bringing a component library for review. You add a question, write a follow-up for people who answer yes, and ask a teammate to check the wording.
+
+Meanwhile, the registration link is already in a few hundred inboxes.
+
+That small change raises some interesting engineering questions. What does someone see if they open the link while you're editing? Can your teammate review the form without seeing everyone's email addresses? And when you compare Monday's responses with Thursday's, how do you tell who had the chance to answer the new question?
+
+I built [Formyst](https://formyst.jdchoudhary.com/) around that part of a form's life. You can start with a blank canvas, build a multi-step or conversational experience, publish it, and keep working on the next version as responses come in.
+
+## One form, two ways to fill it out
+
+For the workshop, I'd put name, email, and company on one page. People know those answers already, and seeing the fields together makes it easy to check them. For the follow-up survey, I'd give each question its own screen. “What did you try after the workshop?” deserves a little room.
+
+Formyst supports both layouts. **Classic** groups questions into pages. **Conversational** walks through them one screen at a time. The builder lets me switch modes, adjust the theme, and preview the experience on desktop and mobile.
+
+Underneath both layouts is a shared form schema. It describes the questions, their validation rules, the order they appear in, the welcome and ending screens, and the logic connecting them. The same definition also carries theme settings and scoring rules.
+
+Keeping those decisions in one place made it practical to support more than 25 field types. An email question still expects an email address whichever layout renders it. A rating still has the same scale. A required question still has to be answered when it's visible.
+
+### The question's wording can change. Its identity needs to last.
+
+Suppose I rename “Company” to “Where do you work?” and move it to the second page. If I used the title to identify the question, the rename would break anything that referred to it. If I used its position, moving it would cause the same problem.
+
+Instead, a field has a stable reference. Here's a simplified example of two questions from the workshop form.
+
+```json
+{
+  "fields": [
+    {
+      "ref": "attendee_name",
+      "type": "short_text",
+      "title": "What’s your name?",
+      "validations": { "required": true }
+    },
+    {
+      "ref": "work_email",
+      "type": "email",
+      "title": "Where should we send your workshop invite?",
+      "validations": { "required": true }
+    }
+  ]
+}
+```
+
+The wording is what a person sees. The reference is what the rest of Formyst uses to find the answer. That distinction matters everywhere from conditional logic to AI-assisted editing.
+
+## Following the answers
+
+For the component library review, the registration form might take three paths.
+
+| Attendee's answer | What happens next |
+| --- | --- |
+| Yes, I have a library to share | Ask for a link and which component needs feedback. |
+| We're starting one | Ask about the first decision the team needs to make. |
+| I'm here to learn | Continue to workshop preferences. |
+
+The visual logic builder lets creators express those decisions as conditions and actions. A rule can show a follow-up, change whether an answer is required, jump to another part of the form, or select an ending. For quizzes, answers can contribute to a score that determines the result screen.
+
+One case I care about is what happens when someone goes back. Imagine an attendee selects “Yes,” reaches the required library link, then realizes they can't share it and changes their answer. A hidden required field can leave them staring at a form they can't submit.
+
+Formyst's shared logic engine evaluates the current answers and calculates visibility and required-field overrides together. The **logic tester** runs that same engine against sample answers. I can try each workshop path and inspect which rules fired, which questions disappeared, and where the attendee would finish.
+
+Answer piping uses the same field references. In the editor, typing `@` brings up earlier answers I can insert into a question or ending. A confirmation screen can greet the attendee by name without asking for it twice.
+
+## Editing the form where people see it
+
+A workshop invite has a hierarchy. The title should stand out. The date should be easy to spot. The preparation instructions might need a short list and a link. Changing the entire form's theme to emphasize three words felt like too much work.
+
+I added a floating toolbar to the builder canvas. Select a phrase in a welcome screen, question, description, or ending, and the formatting controls appear next to it. You can add emphasis, links, headings, or lists. **Ask AI** lets you describe a rewrite and preview it before replacing the selection.
+
+One small interaction took more work than I expected. The first version closed the toolbar after every change. To make a date bold and underlined, you had to select it twice.
+
+The editor was saving the change and dismissing the toolbar in the same function. There was also a browser detail to handle. React could replace the text nodes holding the selection when it rendered the new formatting. I separated dismissal from formatting, saved the selection as character offsets, and restored it against the updated text nodes. Now the next formatting action applies to the same words.
+
+I store the plain text alongside a list of formatted segments. The renderer checks that the segments still spell out the current text before using them. If another editing tool changes the wording, the reader gets the latest copy. Older forms with only plain text work through the same renderer.
+
+## Giving Kiko a review pass
+
+Kiko can generate a first draft from a description, including fields, validations, and branching. Once a form has been edited by a few people, I find a narrower question more interesting. What would be confusing or repetitive for someone filling this out?
+
+Take these two workshop questions.
+
+> What are you hoping to get out of the session?
+>
+> What would you like to learn during the workshop?
+
+Both sound reasonable on their own. Put them on consecutive screens and an attendee could easily give the same answer twice. A more useful second question might be “Which component would you like us to review together?”
+
+That's the kind of overlap **Kiko's draft review** looks for. Each suggestion shows the original question, a reason, and a proposed replacement. The creator can accept or dismiss each one. If the question has changed since the review ran, Formyst asks for a fresh review before applying that suggestion.
+
+The implementation gives the model a small job. It receives the question references, types, titles, and descriptions. The server validates the returned suggestions, matches them to existing references, and checks that recalled answers survive the rewrite. Accepting a suggestion updates the title on the current field, keeping its type, choices, and logic intact.
+
+The review also brings in evidence from the logic tester. It flags rule problems and identifies actions that haven't fired during testing in the current tab. If I've only tried the “Yes” path, I can see which other branches still need attention. Changing the logic invalidates that coverage.
+
+## Sharing the work without sharing every response
+
+The person proofreading a workshop invitation may have no reason to see attendee details. I wanted that distinction to be straightforward for a workspace owner to express.
+
+I used Better Auth's organization plugin for workspace membership and invitations. Formyst has owner, editor, and viewer roles. A workspace can assign a form to a particular team, and each form can restrict response access to editors and owners. Threaded comments give reviewers a place to discuss changes alongside the form.
+
+The API enforces those permissions. When someone requests a form, the server resolves their relationship to it, checks any team restriction, and evaluates the requested action. Reading submissions goes through an additional response-access check. That lets a viewer review the questions while the attendee list stays private.
+
+## Saving a draft and publishing a version
+
+Once a link is public, I want to be able to spend an afternoon experimenting with the form without changing what attendees see.
+
+Formyst tracks the version open in the builder separately from the version served at the public link. Autosave updates a working draft. Publishing moves the public version forward. Each response records a form version ID, which gives the data context when questions change over time.
+
+Version history includes a visual diff. If a teammate spots a problem with Thursday's changes, we can compare the versions and restore the earlier one. A restore creates a new history entry that points back to its source. The intervening work stays in the record, and the restored draft can be reviewed before publishing.
+
+This was one of the most useful distinctions in the data model. Saving, publishing, and restoring each have a different meaning to the person using the builder. Giving them separate operations made the behavior easier to reason about.
+
+## What happens when someone presses Submit
+
+Consider a phone on an unreliable connection. A person taps Submit, the server saves their registration, and the connection drops before the confirmation arrives. They tap again.
+
+Formyst gives each fill attempt an **idempotency key**. When the server receives a retry with the same key for that form, it can return the existing response. The attendee gets their confirmation and the organizer gets one registration.
+
+Before submission, autosave can keep an in-progress response for the form and session. A partial submission point lets the creator mark a meaningful milestone. For example, an organizer might want to distinguish someone who completed registration details but left during optional preparation questions from someone who barely started.
+
+The submission flow also includes bot detection, rate limiting, duplicate prevention, and optional password protection. On the organizer's side, the response inbox supports server-side pagination, search, filtering, and CSV export. Webhooks and integrations let a team carry the result into tools such as Slack or HubSpot.
+
+## Finding the question where people leave
+
+Suppose 100 people start registration and 68 finish. I'd want to know where the other 32 stopped. I'd also want to know if the pattern looks different for someone opening a link on a phone.
+
+The **Form performance** view shows views, starts, submissions, completion rate, and time to complete. A question funnel estimates how far people got and highlights where unfinished responses were last recorded. The device and traffic-source tables show starts, finishes, and completion rates side by side.
+
+Here's an illustrative breakdown for that workshop.
+
+| Device | Started | Finished | Completion |
+| --- | ---: | ---: | ---: |
+| Desktop | 60 | 48 | 80% |
+| Mobile | 40 | 20 | 50% |
+| **Total** | **100** | **68** | **68%** |
+
+If the mobile funnel also showed people stopping at the library link, I'd open the mobile preview. How many attendees have a work design file handy on their phone? I'd try making the link optional and asking for the component name instead, then compare the next registration period.
+
+Two details affect how I read those numbers.
+
+First, completion rate follows the people who **started** during the selected period. Someone who started on Sunday and submitted on Monday belongs to Sunday's group for that calculation. The submissions chart still records the submission on Monday.
+
+Second, a saved draft tells me where someone was last seen. They may come back. Branching can also send people past entire sections, so estimating reach from question order can overcount skipped questions. I treat the funnel as a starting point for investigating friction.
+
+For traffic attribution, Formyst uses `utm_source` when available and otherwise looks at the referring site. The public form stores the referring origin, leaving out the page path and query string. Older responses without attribution appear as unknown.
+
+## Opening the builder to AI clients
+
+Once the form schema and draft operations were in place, I could expose them through the Model Context Protocol. Formyst's MCP server lets a connected assistant inspect a form, add or move fields, update logic, validate a draft, and read summaries within the permissions of its API key.
+
+For the workshop, I could give an assistant a request like this.
+
+> Open the design systems workshop form. Add an optional question about which component attendees want reviewed. Show it only to people bringing a library. Validate the draft and show me the changes before publishing.
+
+The MCP server uses the same draft service as the web builder. An edit made through an assistant is available to review in the UI. A key can be restricted to specific forms, and reading responses requires its own permission.
+
+I used the TypeScript MCP SDK v2 with a stateless HTTP endpoint in Express. Each request gets a server instance bound to the verified key. That keeps the caller's permissions local to the request while the form itself lives in PostgreSQL.
+
+## Under the hood
+
+Formyst is a TypeScript monorepo. Next.js 16 and React 19 power the builder, dashboard, and public forms. Tailwind CSS handles the interface. Express hosts the API, tRPC carries types between the server and web app, and Drizzle ORM handles PostgreSQL queries.
+
+The most consequential architectural choice was where to put the rules that multiple parts of the product depend on.
+
+| Part of the project | What it owns |
+| --- | --- |
+| Web app | Builder canvas, field editors, previews, public forms, and results |
+| Shared package | Form schema, field types, validation, branching, and scoring |
+| Services | Workspace access, versioning, submissions, AI usage, and integrations |
+| API and MCP | Authentication, request validation, and access to the services |
+| Database | Forms, versions, memberships, responses, and answers |
+
+When I change how a condition is evaluated, the logic tester and respondent experience can use the same implementation. When I change how a draft is saved, the web builder and MCP server go through the same service. Those boundaries matter most when I add another way to edit an existing form.
+
+## What building Formyst taught me
+
+I started with the visible parts of a form builder. How do you add a question, move it, and make it look right? The harder decisions came from asking what should survive a change.
+
+A question needs to keep its identity through a rewrite. A selection needs to survive a redraw. A registration needs to survive a network retry. A published form needs to stay available while its team works on the next draft.
+
+The workshop example brings those decisions together. By Thursday, the organizer can see where people stopped, revise a question, test the new path, and publish it at the same link they sent out on Monday.
+
+[Explore Formyst](https://formyst.jdchoudhary.com/)

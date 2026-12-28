@@ -1,0 +1,59 @@
+---
+title: PRLens
+description: An AI-powered GitHub PR reviewer that posts structured feedback on correctness, security, performance, and maintainability.
+new: true
+createdAt: 2026-04-01
+updatedAt: 2026-12-01
+period:
+  start: "04.2026"
+skills:
+  - Next.js 16
+  - React 19
+  - TypeScript
+  - PostgreSQL
+  - Prisma
+  - Better Auth
+  - Inngest
+  - Vercel AI SDK
+  - OpenRouter
+  - Pinecone
+  - Octokit
+  - Razorpay
+link: https://prlense.jdchoudhary.com/
+---
+
+## A diff isn't the whole story
+
+A pull request shows what changed, but a good review also needs to know what's around the change. PRLens reviews GitHub pull requests with that in mind, giving feedback on correctness, security, performance and maintainability.
+
+## From pull request to review
+
+A GitHub App webhook starts the process. Inngest runs the pipeline in the background, Pinecone vector search retrieves relevant code, and the model, called through the Vercel AI SDK and OpenRouter, writes a review using that context. Octokit handles the GitHub integration.
+
+## Around the reviewer
+
+You sign in with GitHub and track your repositories and reviews from a dashboard. You can also choose to index a full repository. Free and Pro plans are available, with subscriptions billed through Razorpay.
+
+## Under the hood
+
+PRLens runs on Next.js 16, React 19 and TypeScript, with PostgreSQL and Prisma for data and Better Auth for authentication.
+
+## A diff isn't the whole story
+
+A pull request shows what changed, but not always what that change affects. PRLens is my GitHub App that reviews pull requests with more of the codebase in view.
+
+## From pull request to review
+
+GitHub sends a webhook, and Inngest takes over in the background. PRLens reads the changes through Octokit, searches Pinecone for related code, and passes that context to a model through the Vercel AI SDK and OpenRouter. The feedback, covering correctness, security, performance and maintainability, is posted on the pull request.
+
+## Why background jobs
+
+A review involves several network calls and a model response, which is too much to squeeze into a webhook request. Running it through Inngest keeps the webhook separate from the slow work. Getting events to fire reliably took some debugging.
+
+## The product around it
+
+You sign in with GitHub and track repositories and reviews from a dashboard. Full-repository indexing is optional, and there are Free and Pro plans billed through Razorpay. Authentication uses Better Auth, where I also had to chase down OAuth redirect mismatches.
+
+## The stack
+
+Next.js 16, React 19, TypeScript, PostgreSQL and Prisma, plus the services above.

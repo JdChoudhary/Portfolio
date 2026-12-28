@@ -1,0 +1,125 @@
+---
+title: "A demo post: photos, videos, and rich content"
+description: "A sample post that shows how images, videos, code blocks, quotes, and embeds look in this blog."
+image: /blog/demo/workspace.jpg
+tags: ["demo", "mdx", "design"]
+date: "2026-12-24"
+isPublished: true
+---
+
+This is a demo post. It shows how different types of content look on this blog. You can copy this file as a starting point for a new post.
+
+Every photo below is stored in `public/blog/demo/`. The post uses only local images, one video, and one YouTube embed.
+
+## A photo with a caption
+
+Write an image with markdown. Add a title in quotes to show a caption below the photo.
+
+```md
+![A clean desk setup](/blog/demo/workspace.jpg "My desk setup")
+```
+
+This is how it looks:
+
+![A clean desk setup](/blog/demo/workspace.jpg "My desk setup")
+
+Click the photo to open it in the zoom view. The caption stays under the image.
+
+## A photo without a caption
+
+If you do not add a title, the alt text becomes the caption.
+
+```md
+![Writing code at the desk](/blog/demo/desk.jpg)
+```
+
+![Writing code at the desk](/blog/demo/desk.jpg)
+
+## Text, lists, and quotes
+
+You can mix normal text with **bold words**, _italic words_, `inline code`, and [links](https://nextjs.org).
+
+Here is a short list:
+
+- Use a clear title.
+- Add a cover image in the frontmatter.
+- Write one idea per paragraph.
+
+And here is a quote:
+
+> Simple content is easy to read. Good structure keeps it useful.
+> ~ **Demo quote**
+
+## A code block
+
+Code blocks get syntax colors, a title, and a copy button.
+
+```tsx title="app/example.tsx"
+type Post = {
+  title: string;
+  image: string;
+};
+
+export function PostCard({ post }: { post: Post }) {
+  return (
+    <article>
+      <h2>{post.title}</h2>
+      <img src={post.image} alt={post.title} />
+    </article>
+  );
+}
+```
+
+## A video file
+
+Use a normal `video` tag for a local or remote video file. It gets rounded corners and a border ring.
+
+```mdx
+<video src="https://mdn.github.io/shared-assets/videos/flower.mp4" poster="/blog/demo/code.jpg" controls />
+```
+
+<video src="https://mdn.github.io/shared-assets/videos/flower.mp4" poster="/blog/demo/code.jpg" controls />
+
+## A YouTube embed
+
+Use the `YouTubeEmbed` component, or paste a YouTube iframe. Both give the same 16:9 frame.
+
+```mdx
+<YouTubeEmbed videoId="c6J13QO-1fE" title="Sanson ki mala" />
+```
+
+<YouTubeEmbed videoId="c6J13QO-1fE" title="Sanson ki mala" />
+
+## A photo gallery
+
+For a small grid, use plain HTML with `className`. Images with a size keep their own dimensions.
+
+<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+  <img
+    src="/blog/demo/desk.jpg"
+    alt="Writing code at the desk"
+    width="800"
+    height="600"
+    className="h-56 w-full object-cover"
+  />
+  <img
+    src="/blog/demo/code.jpg"
+    alt="Code on a screen"
+    width="800"
+    height="600"
+    className="h-56 w-full object-cover"
+  />
+</div>
+
+<div className="h-6" />
+
+## A short table
+
+| Content type | How to add it |
+| --- | --- |
+| Cover photo | `image` in the frontmatter |
+| Photo in text | `![alt](/path/to/photo.jpg "Caption")` |
+| Video file | `<video src="/path/to/video.mp4" controls />` |
+| YouTube | `<YouTubeEmbed videoId="..." title="..." />` |
+
+That is the full demo. Use these patterns in any blog post or project page.

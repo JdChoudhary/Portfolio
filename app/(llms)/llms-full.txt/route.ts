@@ -1,0 +1,93 @@
+import { format } from "date-fns"
+
+import { SITE_INFO } from "@/config/site"
+import { getBlogPosts, getProjectPosts } from "@/features/blog/data/documents"
+import { getLLMText } from "@/features/blog/lib/get-llm-text"
+import { CERTIFICATIONS } from "@/features/portfolio/data/certifications"
+import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links"
+import { TECH_STACK } from "@/features/portfolio/data/tech-stack"
+import { USER } from "@/features/portfolio/data/user"
+
+const allPosts = getBlogPosts()
+
+const aboutText = `## About
+
+${USER.about.trim()}
+
+### Personal Information
+
+- First Name: ${USER.firstName}
+- Last Name: ${USER.lastName}
+- Display Name: ${USER.displayName}
+- Location: ${USER.address}
+- Website: ${USER.website}
+- Email: ${Buffer.from(USER.emailB64, "base64").toString("utf8")}
+- Phone: ${Buffer.from(USER.phoneNumberB64, "base64").toString("utf8")}
+
+### Social Links
+
+${SOCIAL_LINKS.map((item) => `- [${item.title}](${item.href})`).join("\n")}
+
+### Tech Stack
+
+${TECH_STACK.map((item) => `- [${item.title}](${item.href})`).join("\n")}\n`
+
+const experienceText = `## Experience
+
+${USER.jobs.map((job) => `### ${job.title} | ${job.company}\n\nWebsite: ${job.website}`).join("\n\n")}
+`
+
+const projectsText = `## Projects
+
+${getProjectPosts()
+  .map((item) => {
+    const skills = `\n\nSkills: ${item.metadata.skills?.join(", ")}`
+    const description = item.metadata.description
+      ? `\n\n${item.metadata.description.trim()}`
+      : ""
+    return `### ${item.metadata.title}\n\nProject URL: ${item.metadata.link}${skills}${description}`
+  })
+  .join("\n\n")}
+`
+
+const certificationsText = `## Certifications
+
+${CERTIFICATIONS.map((item) => `- [${item.title}](${item.credentialURL})`).join("\n")}`
+
+async function getBlogContent() {
+  const text = await Promise.all(
+    allPosts.map(
+      async (item) =>
+        `---\ntitle: "${item.metadata.title}"\ndescription: "${item.metadata.description}"\nlast_updated: "${format(new Date(item.metadata.updatedAt), "MMMM d, yyyy")}"\nsource: "${SITE_INFO.url}/blog/${item.slug}"\n---\n\n${await getLLMText(item)}`
+    )
+  )
+  return text.join("\n\n")
+}
+
+async function getContent() {
+  return `<SYSTEM>This document contains comprehensive information about ${USER.displayName}'s professional profile, portfolio, and blog content. It includes personal details, work experience, projects, achievements, certifications, and all published blog posts. This data is formatted for consumption by Large Language Models (LLMs) to provide accurate and up-to-date information about ${USER.displayName}'s background, skills, and expertise as a Design Engineer.</SYSTEM>
+
+# ${USER.displayName}
+
+> Portfolio of ${USER.displayName}: ${SITE_INFO.description}
+
+${aboutText}
+${experienceText}
+${projectsText}
+${certificationsText}
+
+## Blog
+
+${await getBlogContent()}`
+}
+
+export const revalidate = false
+export const dynamic = "force-static"
+
+export async function GET() {
+  return new Response(await getContent(), {
+    headers: {
+      "Content-Type": "text/markdown;charset=utf-8",
+    },
+  })
+}
