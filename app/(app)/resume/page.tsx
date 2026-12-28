@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
+import type { WebPage, WithContext } from "schema-dts";
 import { DownloadIcon, ExternalLinkIcon } from "lucide-react";
 
-import { X_HANDLE } from "@/config/site";
+import { OG_IMAGE, X_HANDLE } from "@/config/site";
+import { JSON_LD_ID } from "@/config/json-ld";
+import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld";
+import { absoluteUrl } from "@/lib/utils";
 import {
   PageHeading,
   PageHeadingTagline,
@@ -10,14 +14,13 @@ import {
 import { Button } from "@/components/ui/button";
 
 const title = "Resume";
-const description = "My experience, education, and skills in one place.";
+const description =
+  "View or download Jagdeep Choudhary’s resume for full-stack development experience, technical skills, projects, and education.";
 
 const RESUME_FILE_ID = "19SpvE4_WjXLjbJdpDI_5zOtfHywx3APc";
 const RESUME_FILE_URL = `https://drive.google.com/file/d/${RESUME_FILE_ID}`;
 const RESUME_VIEW_URL = `${RESUME_FILE_URL}/view`;
 const RESUME_DOWNLOAD_URL = `https://drive.google.com/uc?export=download&id=${RESUME_FILE_ID}`;
-
-const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`;
 
 export const metadata: Metadata = {
   title,
@@ -28,24 +31,44 @@ export const metadata: Metadata = {
   openGraph: {
     url: "/resume",
     type: "website",
-    images: {
-      url: ogImage,
-      width: 1200,
-      height: 630,
-      alt: title,
-    },
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     site: X_HANDLE,
     creator: X_HANDLE,
-    images: [ogImage],
+    images: [OG_IMAGE],
+  },
+};
+
+const resumeJsonLd: WithContext<WebPage> = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": absoluteUrl("/resume"),
+  url: absoluteUrl("/resume"),
+  name: title,
+  description,
+  isPartOf: { "@id": JSON_LD_ID.website },
+  about: { "@id": JSON_LD_ID.person },
+  mainEntity: {
+    "@type": "DigitalDocument",
+    name: title,
+    author: { "@id": JSON_LD_ID.person },
+    url: RESUME_VIEW_URL,
+    encodingFormat: "application/pdf",
   },
 };
 
 export default function ResumePage() {
   return (
     <div className="min-h-svh">
+      <JsonLdScript data={resumeJsonLd} />
+      <JsonLdScript
+        data={jsonLdBreadcrumbList([
+          { name: "Home", href: "/" },
+          { name: title, href: "/resume" },
+        ])}
+      />
       <PageHeading>
         <PageHeadingTagline>Resume</PageHeadingTagline>
         <PageHeadingTitle>

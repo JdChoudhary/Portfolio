@@ -4,7 +4,7 @@ import type { Graph } from "schema-dts";
 import "@/styles/globals.css";
 import { absoluteUrl, cn } from "@/lib/utils";
 import { JSON_LD_ID } from "@/config/json-ld";
-import { SITE_INFO, X_HANDLE } from "@/config/site";
+import { OG_IMAGE, SITE_INFO, X_HANDLE } from "@/config/site";
 import { JsonLdScript } from "@/lib/json-ld";
 import { Providers } from "@/components/providers";
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links";
@@ -35,7 +35,6 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_INFO.name}`,
   },
   description: SITE_INFO.description,
-  keywords: SITE_INFO.keywords,
   alternates: {
     types: {
       "application/rss+xml": "/rss",
@@ -47,24 +46,18 @@ export const metadata: Metadata = {
     type: "website",
     url: SITE_INFO.url,
     siteName: SITE_INFO.name,
-    title: SITE_INFO.title,
-    description: SITE_INFO.ogDescription,
-    images: [
-      {
-        url: SITE_INFO.ogImage,
-        width: 1200,
-        height: 1200,
-        alt: SITE_INFO.title,
-      },
-    ],
+    title: SITE_INFO.shareTitle,
+    locale: "en_IN",
+    description: SITE_INFO.description,
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     site: X_HANDLE,
     creator: X_HANDLE,
-    title: SITE_INFO.title,
-    description: SITE_INFO.ogDescription,
-    images: [SITE_INFO.ogImage],
+    title: SITE_INFO.shareTitle,
+    description: SITE_INFO.description,
+    images: [OG_IMAGE],
   },
   icons: {
     icon: [
@@ -82,7 +75,7 @@ const siteJsonLd: Graph = {
       "@type": "WebSite",
       "@id": JSON_LD_ID.website,
       name: SITE_INFO.name,
-      alternateName: ["Jagdeep Boadlia", "JD Choudhary | Jagdeep Boadlia"],
+      alternateName: `${USER.firstName} ${USER.lastName}`,
       url: SITE_INFO.url,
       description: SITE_INFO.description,
       inLanguage: "en",
@@ -92,20 +85,13 @@ const siteJsonLd: Graph = {
       "@type": "Person",
       "@id": JSON_LD_ID.person,
       name: USER.displayName,
-      alternateName: [
-        "Jagdeep Boadlia",
-        "JD Boadlia",
-        "Jagdeep Choudhary",
-        "Jagdeep Choudhary (JD)",
-      ],
+      alternateName: [`${USER.firstName} ${USER.lastName}`, "Jagdeep Boadlia"],
       givenName: USER.firstName,
       familyName: USER.lastName,
       url: SITE_INFO.url,
       image: absoluteUrl(USER.avatar),
       jobTitle: USER.jobTitle,
-      description: USER.bio,
-      email: `mailto:${Buffer.from(USER.emailB64, "base64").toString("utf8")}`,
-      telephone: Buffer.from(USER.phoneNumberB64, "base64").toString("utf8"),
+      description: SITE_INFO.description,
       address: {
         "@type": "PostalAddress",
         addressLocality: "Sonipat",

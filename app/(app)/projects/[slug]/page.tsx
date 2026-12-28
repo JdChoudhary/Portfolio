@@ -10,7 +10,7 @@ import {
 import type { CreativeWork, WithContext } from "schema-dts";
 
 import { JSON_LD_ID } from "@/config/json-ld";
-import { X_HANDLE } from "@/config/site";
+import { OG_IMAGE, X_HANDLE } from "@/config/site";
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld";
 import { absoluteUrl } from "@/lib/utils";
 import type { Doc } from "@/features/blog/types/document";
@@ -61,13 +61,9 @@ export async function generateMetadata({
     return notFound();
   }
 
-  const { title, description, image, createdAt, updatedAt } = project.metadata;
+  const { title, description, createdAt, updatedAt } = project.metadata;
 
   const postUrl = `/projects/${project.slug}`;
-  const ogImage =
-    image ||
-    `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`;
-
   return {
     title,
     description,
@@ -79,18 +75,13 @@ export async function generateMetadata({
       type: "article",
       publishedTime: new Date(createdAt).toISOString(),
       modifiedTime: new Date(updatedAt).toISOString(),
-      images: {
-        url: ogImage,
-        width: 1200,
-        height: 630,
-        alt: title,
-      },
+      images: [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       site: X_HANDLE,
       creator: X_HANDLE,
-      images: [ogImage],
+      images: [OG_IMAGE],
     },
   };
 }
@@ -104,6 +95,7 @@ function getProjectJsonLd(project: Doc): WithContext<CreativeWork> {
     "@id": absoluteUrl(projectUrl),
     name: project.metadata.title,
     description: project.metadata.description,
+    image: absoluteUrl(OG_IMAGE.url),
     url: absoluteUrl(projectUrl),
     ...(project.metadata.link ? { sameAs: project.metadata.link } : {}),
     ...(project.metadata.skills && project.metadata.skills.length > 0

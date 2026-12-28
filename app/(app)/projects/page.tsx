@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import type { CollectionPage, WithContext } from "schema-dts";
 
 import { JSON_LD_ID } from "@/config/json-ld";
-import { X_HANDLE } from "@/config/site";
+import { OG_IMAGE, X_HANDLE } from "@/config/site";
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld";
 import { absoluteUrl } from "@/lib/utils";
 
@@ -18,9 +18,8 @@ import { ProjectSearchInput } from "@/features/portfolio/components/project-sear
 import { getProjectPosts } from "@/features/blog/data/documents";
 
 const title = "Projects";
-const description = "Showcasing my work, side projects, and contributions.";
-
-const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`;
+const description =
+  "Explore JD Choudhary’s full-stack projects, from a form builder and AI code reviewer to event management and personal finance apps.";
 
 export const metadata: Metadata = {
   title,
@@ -31,22 +30,17 @@ export const metadata: Metadata = {
   openGraph: {
     url: "/projects",
     type: "website",
-    images: {
-      url: ogImage,
-      width: 1200,
-      height: 630,
-      alt: title,
-    },
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     site: X_HANDLE,
     creator: X_HANDLE,
-    images: [ogImage],
+    images: [OG_IMAGE],
   },
 };
 
-function getProjectsJsonLd(): WithContext<CollectionPage> {
+function getProjectsJsonLd(projects: ReturnType<typeof getProjectPosts>): WithContext<CollectionPage> {
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -55,6 +49,13 @@ function getProjectsJsonLd(): WithContext<CollectionPage> {
     description,
     url: absoluteUrl("/projects"),
     isPartOf: { "@id": JSON_LD_ID.website },
+    author: { "@id": JSON_LD_ID.person },
+    hasPart: projects.map(({ slug, metadata }) => ({
+      "@type": "CreativeWork" as const,
+      "@id": absoluteUrl(`/projects/${slug}`),
+      name: metadata.title,
+      url: absoluteUrl(`/projects/${slug}`),
+    })),
   };
 }
 
@@ -63,7 +64,7 @@ export default function Page() {
 
   return (
     <>
-      <JsonLdScript data={getProjectsJsonLd()} />
+      <JsonLdScript data={getProjectsJsonLd(allProjects)} />
 
       <JsonLdScript
         data={jsonLdBreadcrumbList([

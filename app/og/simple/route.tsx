@@ -1,64 +1,62 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 
-import { SITE_INFO } from "@/config/site";
+import { VerifiedIcon } from "@/components/verified-icon";
+import { OG_IMAGE, SITE_INFO } from "@/config/site";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
-export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
-  const title = (searchParams.get("title") || SITE_INFO.name).slice(0, 80);
-  const description = (
-    searchParams.get("description") || SITE_INFO.ogDescription
-  ).slice(0, 160);
+export async function GET() {
+  const portrait = await readFile(
+    path.join(process.cwd(), "public", SITE_INFO.icon),
+  );
 
   return new ImageResponse(
-    (
-      <div
-        style={{
-          display: "flex",
-          height: "100%",
-          width: "100%",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          background: "#09090b",
-          color: "#fafafa",
-          padding: "64px 72px",
-          fontFamily: "sans-serif",
-        }}
-      >
-        <div style={{ fontSize: 28, color: "#a1a1aa" }}>jdchoudhary.com</div>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "flex-start",
+        justifyContent: "space-between",
+        padding: "64px 72px",
+        width: "100%",
+        height: "100%",
+        background: "#09090b",
+        color: "#a1a1aa",
+      }}
+    >
+      <div style={{ fontSize: 28 }}>{new URL(SITE_INFO.url).hostname}</div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 36 }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`data:image/png;base64,${portrait.toString("base64")}`}
+          alt=""
+          width={160}
+          height={160}
+          style={{ borderRadius: 80, border: "2px solid #3f3f46" }}
+        />
+        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           <div
             style={{
-              fontSize: 68,
-              fontWeight: 600,
-              letterSpacing: "-0.03em",
-              lineHeight: 1.05,
+              display: "flex",
+              alignItems: "center",
+              gap: 16,
+              color: "#fafafa",
+              fontSize: 64,
+              letterSpacing: -2,
             }}
           >
-            {title}
+            {SITE_INFO.name}
+            <VerifiedIcon width={34} height={34} />
           </div>
-
-          <div
-            style={{
-              fontSize: 30,
-              color: "#a1a1aa",
-              lineHeight: 1.4,
-            }}
-          >
-            {description}
-          </div>
-        </div>
-
-        <div style={{ display: "flex", fontSize: 26, color: "#a1a1aa" }}>
-          JD Choudhary · Jagdeep Boadlia
+          <div style={{ fontSize: 26 }}>Next.js · TypeScript · PostgreSQL</div>
         </div>
       </div>
-    ),
-    {
-      width: 1200,
-      height: 630,
-    },
+
+      <div style={{ fontSize: 26 }}>{SITE_INFO.title}</div>
+    </div>,
+    { width: OG_IMAGE.width, height: OG_IMAGE.height },
   );
 }

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import type { Blog, WithContext } from "schema-dts";
 
 import { JSON_LD_ID } from "@/config/json-ld";
-import { X_HANDLE } from "@/config/site";
+import { OG_IMAGE, X_HANDLE } from "@/config/site";
 import { jsonLdBreadcrumbList, JsonLdScript } from "@/lib/json-ld";
 import { absoluteUrl } from "@/lib/utils";
 import {
@@ -20,8 +20,6 @@ import { getBlogPosts } from "@/features/blog/data/documents";
 const title = "Blog";
 const description = "Writing about code, design, and everything in between.";
 
-const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`;
-
 export const metadata: Metadata = {
   title,
   description,
@@ -34,18 +32,13 @@ export const metadata: Metadata = {
   openGraph: {
     url: "/blog",
     type: "website",
-    images: {
-      url: ogImage,
-      width: 1200,
-      height: 630,
-      alt: title,
-    },
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     site: X_HANDLE,
     creator: X_HANDLE,
-    images: [ogImage],
+    images: [OG_IMAGE],
   },
 };
 

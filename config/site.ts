@@ -6,15 +6,20 @@ import { USER } from "@/features/portfolio/data/user";
 
 export const SITE_INFO = {
   name: USER.displayName,
-  title: "JD Choudhary | Jagdeep Boadlia - Personal Website",
-  url: process.env.NEXT_PUBLIC_APP_URL || "https://jdchoudhary.com",
-  ogImage:
-    "https://res.cloudinary.com/dq9phb7ge/image/upload/t_Profile/v1725972490/xkuimowrf4uur606tqij_c_crop_w_1200_h_1200_ar_1_1_g_auto_ajdip4.jpg",
+  title: `${USER.displayName} | ${USER.jobTitle}`,
+  url: new URL(process.env.NEXT_PUBLIC_APP_URL || USER.website).origin,
+  shareTitle: USER.jobTitle,
+  icon: USER.avatar,
   description:
-    "Official website of JD Choudhary, also known as Jagdeep Boadlia. Explore JD's portfolio, projects, and professional journey.",
-  ogDescription:
-    "Explore the work and life of JD Choudhary (Jagdeep Boadlia). Discover projects, achievements, and more.",
-  keywords: USER.keywords,
+    "Jagdeep Choudhary builds web apps with Next.js, TypeScript, and PostgreSQL. Explore Formyst, a form builder, and PRLens, an AI code review tool.",
+};
+
+export const OG_IMAGE = {
+  url: "/og/simple",
+  type: "image/png",
+  width: 1200,
+  height: 630,
+  alt: SITE_INFO.title,
 };
 
 export const LICENSE = {

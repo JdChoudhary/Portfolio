@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import type { ProfilePage, WithContext } from "schema-dts";
 
 import { JSON_LD_ID } from "@/config/json-ld";
-import { SITE_INFO } from "@/config/site";
+import { OG_IMAGE, SITE_INFO } from "@/config/site";
 import { JsonLdScript } from "@/lib/json-ld";
 import { absoluteUrl, cn } from "@/lib/utils";
 // import { Awards } from "@/features/portfolio/components/awards"
@@ -101,10 +101,11 @@ function getProfilePageJsonLd(): WithContext<ProfilePage> {
     name: SITE_INFO.title,
     description: SITE_INFO.description,
     url: absoluteUrl("/"),
+    image: absoluteUrl(OG_IMAGE.url),
+    inLanguage: "en",
     isPartOf: { "@id": JSON_LD_ID.website },
     about: { "@id": JSON_LD_ID.person },
     dateCreated: new Date(USER.dateCreated).toISOString(),
-    dateModified: new Date().toISOString(),
     // Reference the Person defined in the WebSite node (rendered globally in
     // the root layout) so both blocks resolve to the same entity.
     mainEntity: { "@id": JSON_LD_ID.person },

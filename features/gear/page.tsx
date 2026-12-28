@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { X_HANDLE } from "@/config/site";
+import { OG_IMAGE, X_HANDLE } from "@/config/site";
 import {
   PageHeading,
   PageHeadingTagline,
@@ -11,8 +11,6 @@ import { Gear } from "./components";
 const title = "Gear";
 const description = "My gear and tools I use to get my work done.";
 
-const ogImage = `/og/simple?title=${encodeURIComponent(title)}&description=${encodeURIComponent(description)}`;
-
 export const metadata: Metadata = {
   title,
   description,
@@ -22,18 +20,13 @@ export const metadata: Metadata = {
   openGraph: {
     url: "/gear",
     type: "website",
-    images: {
-      url: ogImage,
-      width: 1200,
-      height: 630,
-      alt: title,
-    },
+    images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
     site: X_HANDLE,
     creator: X_HANDLE,
-    images: [ogImage],
+    images: [OG_IMAGE],
   },
 };
 
