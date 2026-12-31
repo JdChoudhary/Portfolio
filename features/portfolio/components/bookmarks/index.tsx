@@ -22,7 +22,7 @@ export function Bookmarks() {
     <Panel id={ID}>
       <PanelHeader>
         <PanelTitle>
-          <a href={`#${ID}`}>Bookmarks</a>
+          <Link href="/bookmarks">Bookmarks</Link>
           <PanelTitleSup>({PINNED_BOOKMARKS.length})</PanelTitleSup>
           <PanelTitleCopy id={ID} />
         </PanelTitle>

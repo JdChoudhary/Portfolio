@@ -1,6 +1,7 @@
 import { SITE_INFO } from "@/config/site";
 import { getBlogPosts, getProjectPosts } from "@/features/blog/data/documents";
 import { USER } from "@/features/portfolio/data/user";
+import { BOOKMARKS } from "@/features/portfolio/data/bookmarks";
 
 const allProjects = getProjectPosts();
 const allPosts = getBlogPosts();
@@ -15,6 +16,7 @@ const content = `# ${USER.displayName}
 - [Projects](${SITE_INFO.url}/projects)
 - [Blog](${SITE_INFO.url}/blog)
 - [Resume](${SITE_INFO.url}/resume)
+- [Bookmarks](${SITE_INFO.url}/bookmarks)
 
 ## Markdown
 
@@ -32,6 +34,10 @@ ${allProjects.map((item) => `- [${item.metadata.title}](${SITE_INFO.url}/project
 ## Blog
 
 ${allPosts.map((item) => `- [${item.metadata.title}](${SITE_INFO.url}/blog/${item.slug}.mdx): ${item.metadata.description}`).join("\n")}
+
+## Bookmarks
+
+${BOOKMARKS.map((item) => `- [${item.title}](${item.url}) — ${item.category}${item.author ? ` · ${item.author}` : ""}`).join("\n")}
 `;
 
 export const revalidate = false;

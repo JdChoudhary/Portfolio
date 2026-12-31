@@ -83,6 +83,12 @@ const MENU_LINKS: CommandLinkItem[] = [
     kind: "page",
     icon: <FileTextIcon />,
   },
+  {
+    title: "Bookmarks",
+    href: "/bookmarks",
+    kind: "page",
+    icon: <BookmarkIcon />,
+  },
 ];
 
 const PORTFOLIO_LINKS: CommandLinkItem[] = [
@@ -112,7 +118,7 @@ const PORTFOLIO_LINKS: CommandLinkItem[] = [
   },
   {
     title: "Bookmarks",
-    href: "/bookmarks",
+    href: "/#bookmarks",
     kind: "page",
     icon: <BookmarkIcon />,
   },
@@ -404,7 +410,6 @@ function CommandMenuInput() {
         trackEvent({
           name: "command_menu_search",
           properties: {
-            query: searchValue,
             query_length: searchValue.length,
           },
         });
@@ -473,6 +478,7 @@ function CommandLinkGroup({
 
         return (
           <CommandMenuItem
+            value={`${link.title} ${link.href}`}
             key={link.href}
             keywords={link.keywords}
             onHighlight={() => onLinkHighlight(link)}

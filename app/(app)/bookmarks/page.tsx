@@ -35,7 +35,6 @@ function getBookmarksJsonLd(): WithContext<CollectionPage> {
       name: bookmark.title,
       url: bookmark.url,
       genre: bookmark.category,
-      ...(bookmark.author ? { creator: bookmark.author } : {}),
     })),
   };
 }
