@@ -37,7 +37,7 @@ export function Bookmarks() {
           ))}
         </ul>
         <div className="flex justify-center py-4">
-          <Button variant="secondary" size="sm" className="gap-2" nativeButton={false} render={<Link href="/bookmarks">Show more <ArrowRightIcon /></Link>} />
+          <Button variant="secondary" size="sm" className="gap-2" nativeButton={false} render={<Link href="/bookmarks">Explore all bookmarks <ArrowRightIcon /></Link>} />
         </div>
       </div>
     </Panel>
