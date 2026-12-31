@@ -112,7 +112,7 @@ const PORTFOLIO_LINKS: CommandLinkItem[] = [
   },
   {
     title: "Bookmarks",
-    href: "/#bookmarks",
+    href: "/bookmarks",
     kind: "page",
     icon: <BookmarkIcon />,
   },

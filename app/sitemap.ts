@@ -4,7 +4,7 @@ import { absoluteUrl } from "@/lib/utils";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    ...["/", "/projects", "/resume", "/blog"].map((path) => ({
+    ...["/", "/projects", "/resume", "/blog", "/bookmarks"].map((path) => ({
       url: absoluteUrl(path),
     })),
     ...[...getProjectPosts(), ...getBlogPosts()].map(({ slug, metadata }) => ({

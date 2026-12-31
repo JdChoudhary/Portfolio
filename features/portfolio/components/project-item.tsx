@@ -21,7 +21,7 @@ export function ProjectItem({
   const isSinglePeriod = end === start;
 
   return (
-    <div className="group/project relative flex h-full flex-col gap-2 p-2 transition-[background-color] ease-out hover:bg-accent-muted">
+    <div className="group/project relative flex h-full flex-col gap-2 rounded-xl p-3 transition-[background-color] ease-out hover:bg-accent-muted sm:p-2">
       {project.metadata.logo && (
         <div className="relative select-none [--image-radius:var(--radius-xl)]">
           <Image
@@ -38,7 +38,7 @@ export function ProjectItem({
         </div>
       )}
 
-      <div className="flex flex-col gap-1 p-2">
+      <div className="flex flex-col gap-1 p-1 sm:p-2">
         <Heading className="text-lg leading-snug font-medium text-balance">
           <Link href={`/projects/${project.slug}`}>
             <span className="absolute inset-0" aria-hidden />

@@ -1,6 +1,7 @@
-import { compareDesc } from "date-fns";
+import Link from "next/link";
+import { ArrowRightIcon } from "lucide-react";
 
-import { CollapsibleList } from "@/components/collapsible-list";
+import { Button } from "@/components/ui/button";
 import {
   Panel,
   PanelHeader,
@@ -12,9 +13,7 @@ import { BOOKMARKS } from "@/features/portfolio/data/bookmarks";
 
 import { BookmarkItem } from "./bookmark-item";
 
-const SORTED_BOOKMARKS = [...BOOKMARKS].sort((a, b) => {
-  return compareDesc(new Date(a.bookmarkedAt), new Date(b.bookmarkedAt));
-});
+const PINNED_BOOKMARKS = BOOKMARKS.filter((bookmark) => bookmark.pinned);
 
 const ID = "bookmarks";
 
@@ -24,18 +23,22 @@ export function Bookmarks() {
       <PanelHeader>
         <PanelTitle>
           <a href={`#${ID}`}>Bookmarks</a>
-          <PanelTitleSup>({SORTED_BOOKMARKS.length})</PanelTitleSup>
+          <PanelTitleSup>({PINNED_BOOKMARKS.length})</PanelTitleSup>
           <PanelTitleCopy id={ID} />
         </PanelTitle>
       </PanelHeader>
 
       <div className="-mx-4 pb-2">
-        <CollapsibleList
-          items={SORTED_BOOKMARKS}
-          max={6}
-          listClassName="space-y-1"
-          renderItem={(item) => <BookmarkItem bookmark={item} />}
-        />
+        <ul className="space-y-1">
+          {PINNED_BOOKMARKS.map((bookmark) => (
+            <li key={bookmark.url}>
+              <BookmarkItem bookmark={bookmark} />
+            </li>
+          ))}
+        </ul>
+        <div className="flex justify-center py-4">
+          <Button variant="secondary" size="sm" className="gap-2" nativeButton={false} render={<Link href="/bookmarks">Show more <ArrowRightIcon /></Link>} />
+        </div>
       </div>
     </Panel>
   );

@@ -26,7 +26,6 @@ export function ProjectSearchInput() {
         trackEvent({
           name: "project_search",
           properties: {
-            query: query,
             query_length: query.length,
           },
         })

@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SiteBottomNav } from "@/components/site-bottom-nav";
+import { PostHogPageview } from "@/components/posthog-pageview";
 
 const ScrollToTop = dynamic(() =>
   import("@/components/scroll-to-top").then((mod) => mod.ScrollToTop),
@@ -14,6 +15,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     // - https://base-ui.com/react/overview/quick-start#portals
     // - https://base-ui.com/react/overview/quick-start#ios-26-safari
     <div className="group/layout relative isolate">
+      <PostHogPageview />
       <SiteHeader />
       <main className="max-w-screen overflow-x-clip px-3 sm:px-6">
         {children}

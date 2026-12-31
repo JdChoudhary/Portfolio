@@ -1,7 +1,5 @@
-// import posthog from "posthog-js"
+import posthog from "posthog-js";
 import { z } from "zod";
-
-// import { op } from "./openpanel"
 
 const eventSchema = z.object({
   name: z.enum([
@@ -41,9 +39,13 @@ export type Event = z.infer<typeof eventSchema>;
 
 export function trackEvent(input: Event) {
   const event = eventSchema.parse(input);
-  if (event) {
-    console.log("trackEvent:", event);
-    // posthog.capture(event.name, event.properties)
-    // op.track(event.name, event.properties)
-  }
+  capturePostHogEvent(event.name, event.properties);
+}
+
+export function capturePostHogEvent(
+  event: string,
+  properties: Record<string, string | number | boolean | null> = {},
+) {
+  if (typeof window === "undefined" || !posthog.__loaded) return;
+  posthog.capture(event, properties);
 }

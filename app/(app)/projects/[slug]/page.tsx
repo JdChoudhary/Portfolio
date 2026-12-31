@@ -280,7 +280,7 @@ export default async function Page({ params }: PageProps<"/projects/[slug]">) {
           <DocLeftCol />
 
           <DocContentCol>
-            <Prose className="px-(--page-padding) pt-8 [--page-padding:--spacing(4)]">
+            <Prose className="px-(--page-padding) pt-8 pb-24 [--page-padding:--spacing(4)] lg:pb-8">
               <p className="text-muted-foreground">
                 {project.metadata.description}
               </p>
@@ -311,7 +311,7 @@ export default async function Page({ params }: PageProps<"/projects/[slug]">) {
                 </div>
               )}
 
-              <TOCInline className="lg:hidden" items={toc} />
+              <TOCInline className="mt-4 mb-6 lg:hidden" items={toc} />
 
               <div>
                 <MDX code={project.content} />

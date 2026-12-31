@@ -1,6 +1,7 @@
 allowBuilds:
+  core-js: true
   sharp: true
   unrs-resolver: true
-ignoredBuiltDependencies:
-  - sharp
-  - unrs-resolver
+permissions:
+  posthog-js:
+    skills: true

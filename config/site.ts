@@ -6,12 +6,12 @@ import { USER } from "@/features/portfolio/data/user";
 
 export const SITE_INFO = {
   name: USER.displayName,
-  title: `${USER.displayName} | ${USER.jobTitle}`,
+  title: `${USER.displayName} (Jagdeep Choudhary) | ${USER.jobTitle}`,
   url: new URL(process.env.NEXT_PUBLIC_APP_URL || USER.website).origin,
-  shareTitle: USER.jobTitle,
+  shareTitle: `${USER.displayName} | ${USER.jobTitle}`,
   icon: USER.avatar,
   description:
-    "Jagdeep Choudhary builds web apps with Next.js, TypeScript, and PostgreSQL. Explore Formyst, a form builder, and PRLens, an AI code review tool.",
+    "JD Choudhary, also known as Jagdeep Choudhary and Jagdeep Boadlia, is a full-stack developer building web apps with Next.js, TypeScript, and PostgreSQL.",
 };
 
 export const OG_IMAGE = {

@@ -25,6 +25,8 @@ export enum BookmarkCategory {
    * Examples: Vercel Web Interface Guidelines, Resend Handbook.
    */
   REFERENCE = "Reference",
+  DESIGN = "Design Resources",
+  TOOL = "Developer Tools & Libraries",
 }
 
 export type Bookmark = {
@@ -34,4 +36,5 @@ export type Bookmark = {
   icon?: React.ReactElement
   category: BookmarkCategory
   bookmarkedAt: string
+  pinned?: boolean
 }

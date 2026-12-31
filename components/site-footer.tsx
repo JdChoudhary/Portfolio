@@ -21,8 +21,7 @@ const INSPIRED_BY = [
   "shadcncraft",
 ];
 
-const OPENPANEL_URL =
-  "https://openpanel.dev?utm_source=jdchoudhary.com&utm_medium=referral&utm_campaign=footer";
+const POSTHOG_URL = "https://posthog.com";
 
 const SITE_TITLE = "jdchoudhary.com";
 
@@ -96,7 +95,7 @@ export function SiteFooter() {
               </Field>
 
               <Field label="Analytics">
-                <FooterLink href={OPENPANEL_URL}>OpenPanel</FooterLink>
+                <FooterLink href={POSTHOG_URL}>PostHog</FooterLink>
               </Field>
 
               <Field label="For agents">

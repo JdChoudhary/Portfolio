@@ -26,7 +26,6 @@ export function PostSearchInput() {
         trackEvent({
           name: "blog_search",
           properties: {
-            query: query,
             query_length: query.length,
           },
         })

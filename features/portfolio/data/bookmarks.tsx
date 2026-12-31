@@ -4,12 +4,45 @@ import { BookmarkCategory, type Bookmark } from "../types/bookmarks"
 
 export const BOOKMARKS: Bookmark[] = [
   {
+    title: "Kobra",
+    url: "https://kobra.systems/",
+    author: "Kobra",
+    category: BookmarkCategory.TOOL,
+    bookmarkedAt: "2026-12-23",
+    pinned: true,
+  },
+  {
+    title: "Sick UI",
+    url: "https://sickui.com/",
+    author: "Sick UI",
+    category: BookmarkCategory.TOOL,
+    bookmarkedAt: "2026-12-23",
+    pinned: true,
+  },
+  {
+    title: "Evil Charts",
+    url: "https://evilcharts.com/",
+    author: "Evil Charts",
+    category: BookmarkCategory.TOOL,
+    bookmarkedAt: "2026-12-23",
+    pinned: true,
+  },
+  {
+    title: "Landing Love",
+    url: "https://landing.love/",
+    author: "Landing Love",
+    category: BookmarkCategory.DESIGN,
+    bookmarkedAt: "2026-12-23",
+    pinned: true,
+  },
+  {
     title: "Design Engineering at Vercel",
     url: "https://vercel.com/blog/design-engineering-at-vercel",
     author: "Vercel",
     icon: <VercelIcon />,
     category: BookmarkCategory.ARTICLE,
     bookmarkedAt: "2025-12-01",
+    pinned: true,
   },
   {
     title: "Developing Taste",
@@ -18,6 +51,7 @@ export const BOOKMARKS: Bookmark[] = [
     icon: <AnimationsDevIcon />,
     category: BookmarkCategory.ARTICLE,
     bookmarkedAt: "2025-12-01",
+    pinned: true,
   },
   {
     title: "Web Interface Guidelines",
